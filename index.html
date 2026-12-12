@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Birthday Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff6ee;font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#e9435a,#a20d2d 48%,#5d0018);min-height:100vh}
+main{max-width:760px;margin:auto;padding:25px 15px 60px}.hero,.panel{border:1px solid #ffffff55;border-radius:25px;background:#76001e66;box-shadow:0 15px 45px #36000b55;padding:25px;margin:18px 0}
+.hero{text-align:center;padding:42px 22px}.eyebrow{letter-spacing:3px;text-transform:uppercase;color:#ffdf8c;font:600 12px Arial}
+h1{font-size:clamp(35px,8vw,58px);margin:14px 0;color:#fff0d8}h2{color:#ffdf8c;font-size:26px;margin:0 0 12px}
+p{line-height:1.7}.btn{border:0;border-radius:30px;padding:13px 24px;background:#fff0df;color:#8c0928;font-weight:bold;font-size:15px;cursor:pointer;margin:8px}
+.paper{background:#fff5ec;color:#4b1822;border-radius:18px;padding:20px;line-height:1.8;white-space:pre-wrap}
+textarea,input{width:100%;border:2px solid #ffd5c5;border-radius:14px;background:#fff8f1;color:#4b1822;padding:14px;font:16px Georgia;margin:7px 0 14px}
+textarea{min-height:220px;resize:vertical}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.photo{border:1px dashed #ffd5c5;border-radius:16px;min-height:145px;display:grid;place-items:center;overflow:hidden;background:#ffffff16;text-align:center;padding:8px}
+.photo img{width:100%;height:170px;object-fit:cover;border-radius:12px}.small{font:13px Arial;color:#ffe0df}
+.heart{font-size:30px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.hidden{display:none}.foot{text-align:center;color:#ffd5d5;font:13px Arial;margin-top:25px}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<div class="eyebrow">A little surprise, made with love</div>
+<div class="heart">❤️</div>
+<h1>Happy Birthday, <span id="heroName">My Favourite Person</span>!</h1>
+<p>Today is all about you. I made a little corner of the internet just for you. ✨</p>
+<button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Open your surprise 💌</button>
+</section>
+<section class="panel">
+<h2>💌 A letter for you</h2>
+<p class="small">Write your own heartfelt message below. It will appear in the letter preview.</p>
+<label class="small" for="toName">Their name</label><input id="toName" placeholder="Your special person's name" oninput="syncName()">
+<label class="small" for="letterText">Your letter</label>
+<textarea id="letterText" placeholder="Dear you,
+
+I hope your birthday is filled with happiness...
+Write everything you want to say here. ❤️"></textarea>
+<div class="paper" id="preview">Your letter preview will appear here…</div>
+</section>
+<section class="panel">
+<h2>📸 Sweet memories</h2>
+<p class="small">Choose photos from your phone. Add a little caption for each one.</p>
+<input type="file" id="photoFiles" accept="image/*" multiple>
+<div class="photos" id="gallery"></div>
+</section>
+<section class="panel" style="text-align:center">
+<h2>🌷 One last thing…</h2>
+<p id="lastLine">May this year bring you endless reasons to smile. You deserve all the beautiful things. ❤️</p>
+<input id="closing" placeholder="Add your own final wish (optional)" oninput="document.querySelector('#lastLine').textContent=this.value">
+<div class="heart">💗</div>
+</section>
+<div class="foot">Made with love • Your special birthday page</div>
+</main>
+<script>
+const name=document.getElementById('toName'),letter=document.getElementById('letterText'),preview=document.getElementById('preview');
+function syncName(){document.getElementById('heroName').textContent=name.value.trim()||'My Favourite Person';}
+letter.addEventListener('input',()=>{preview.textContent=letter.value||'Your letter preview will appear here…';});
+document.getElementById('photoFiles').addEventListener('change',e=>{
+ const gallery=document.getElementById('gallery');gallery.innerHTML='';
+ [...e.target.files].slice(0,12).forEach((file,i)=>{
+  const wrap=document.createElement('div');wrap.className='photo';
+  const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Memory '+(i+1);
+  const caption=document.createElement('input');caption.placeholder='Photo '+(i+1)+' caption';caption.style.margin='8px 0 0';
+  wrap.append(img,caption);gallery.append(wrap);
+ });
+});
+</script></body></html>
